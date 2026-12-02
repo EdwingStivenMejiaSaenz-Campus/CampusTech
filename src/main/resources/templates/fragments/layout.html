@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="head">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title th:text="${title}+' | CampusTech'">CampusTech</title><link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" th:href="@{/css/styles.css}" href="/css/styles.css"></head>
+<body>
+<aside th:fragment="sidebar" class="sidebar" id="sidebar"><a href="/panel" class="brand sidebar-brand"><span class="brand-mark">C<span>+</span></span><span>Campus<span class="text-blue">Tech</span></span></a>
+<div class="workspace-pill"><span class="workspace-icon">✦</span><div><strong>Campus principal</strong><small>Sistema académico</small></div></div>
+<nav class="side-nav"><p class="nav-caption">ESPACIO DE TRABAJO</p>
+<a th:classappend="${page=='dashboard'}?'active':''" th:href="@{/panel}"><span>◫</span> Inicio</a>
+<a th:classappend="${page=='catalog'||page=='resource-detail'}?'active':''" th:href="@{/catalogo}"><span>⌕</span> Explorar recursos</a>
+<a th:if="${role=='STUDENT'||role=='TEACHER'}" th:classappend="${page=='my-bookings'||page=='new-booking'}?'active':''" th:href="@{/reservas}"><span>▣</span> Mis reservas</a>
+<div th:if="${role=='ADMIN'}"><p class="nav-caption nav-caption-gap">ADMINISTRACIÓN</p><a th:classappend="${page=='users'||page=='user-form'}?'active':''" th:href="@{/admin/usuarios}"><span>♙</span> Usuarios y roles</a>
+<a th:classappend="${page=='categories'}?'active':''" th:href="@{/admin/categorias}"><span>▦</span> Categorías</a><a th:classappend="${page=='admin-resources'||page=='resource-form'}?'active':''" th:href="@{/admin/recursos}"><span>◈</span> Administrar recursos</a></div>
+<div th:if="${role=='LAB_MANAGER'||role=='ADMIN'}"><p class="nav-caption nav-caption-gap">OPERACIÓN</p><a th:classappend="${page=='manager-resources'}?'active':''" th:href="@{/gestion/recursos}"><span>▥</span> Recursos asignados</a><a th:classappend="${page=='manager-bookings'}?'active':''" th:href="@{/gestion/reservas}"><span>◷</span> Solicitudes</a><a th:classappend="${page=='manager-loans'}?'active':''" th:href="@{/gestion/prestamos}"><span>⇄</span> Préstamos</a><a th:classappend="${page=='incidents'}?'active':''" th:href="@{/gestion/novedades}"><span>⚑</span> Novedades</a></div>
+<div th:if="${role=='COORDINATOR'||role=='ADMIN'}"><p class="nav-caption nav-caption-gap">COORDINACIÓN</p><a th:classappend="${page=='coordination'}?'active':''" th:href="@{/coordinacion}"><span>▤</span> Indicadores</a><a th:classappend="${page=='reports'}?'active':''" th:href="@{/coordinacion/reportes}"><span>▧</span> Reportes</a><a th:classappend="${page=='logs'}?'active':''" th:href="@{/coordinacion/auditoria}"><span>◴</span> Auditoría</a></div>
+</nav><div class="sidebar-bottom"><div class="help-tile"><span>✦</span><strong>Gestiona mejor tu campus</strong><small>Todos los recursos en un mismo lugar.</small></div><div class="side-user"><div class="user-avatar" th:text="${avatarInitial}">U</div><div class="user-details"><strong th:text="${displayName}">Usuario</strong><small th:text="${roleLabel}">Rol</small></div><form th:action="@{/logout}" method="post"><button class="signout" type="submit" title="Cerrar sesión">↪</button></form></div></div></aside>
+<header th:fragment="topbar" class="topbar"><button id="menuToggle" class="mobile-menu" aria-label="Abrir menú">☰</button><div class="breadcrumb">CampusTech <span>›</span> <strong th:text="${title}">Panel</strong></div><div class="top-right"><span class="top-tag">● Entorno local</span><span class="top-avatar" th:text="${avatarInitial}">U</span></div></header>
+<th:block th:fragment="alerts"><div class="alert success" th:if="${success}" th:text="${success}"></div><div class="alert error" th:if="${error}" th:text="${error}"></div>
+</th:block>
+<footer th:fragment="footer" class="app-footer">CampusTech · Proyecto académico UTS <span>Java 21 · Spring Boot · Entorno local</span></footer>
+</body>
+</html>

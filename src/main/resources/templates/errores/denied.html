@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head}"><title>CampusTech</title></head>
+<body class="app-body">
+<div class="app-layout">
+    <aside th:replace="~{fragments/layout :: sidebar}"></aside>
+    <div class="app-main">
+        <header th:replace="~{fragments/layout :: topbar}"></header>
+        <main class="content">
+            <th:block th:replace="~{fragments/layout :: alerts}"></th:block>
+            <section data-view="denied"><div class="surface qr-result"><div class="qr-status bad">!</div><h1>No tienes permisos para esa operación</h1><p>Accede a las herramientas habilitadas para tu perfil institucional.</p><a class="btn btn-primary" th:href="@{/panel}">Regresar al panel</a></div></section>
+        </main>
+        <footer th:replace="~{fragments/layout :: footer}"></footer>
+    </div>
+</div>
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+<script th:src="@{/js/app.js}" src="/js/app.js"></script>
+</body>
+</html>

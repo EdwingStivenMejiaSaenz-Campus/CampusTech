@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head}"><title>CampusTech</title></head>
+<body class="app-body">
+<div class="app-layout">
+    <aside th:replace="~{fragments/layout :: sidebar}"></aside>
+    <div class="app-main">
+        <header th:replace="~{fragments/layout :: topbar}"></header>
+        <main class="content">
+            <th:block th:replace="~{fragments/layout :: alerts}"></th:block>
+            <section data-view="logs"><div class="page-head"><div><div class="section-kicker">TRAZABILIDAD INSTITUCIONAL</div><h1>Registro de actividades</h1><p>Operaciones críticas asociadas al usuario responsable.</p></div></div><div class="surface table-scroll"><table class="data-table"><thead><tr><th>FECHA</th><th>ACTOR</th><th>ACCIÓN</th><th>ENTIDAD</th></tr></thead><tbody><tr th:each="l:${records}"><td th:text="${#temporals.format(l.occurredAt,'dd/MM/yyyy HH:mm')}"></td><td th:text="${l.actor!=null?l.actor.fullName:'Sistema'}"></td><td th:text="${l.action}"></td><td th:text="${l.entityType+' #'+l.entityId}"></td></tr></tbody></table><div class="empty-note" th:if="${#lists.isEmpty(records)}">Todavía no hay operaciones registradas.</div></div></section>
+        </main>
+        <footer th:replace="~{fragments/layout :: footer}"></footer>
+    </div>
+</div>
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+<script th:src="@{/js/app.js}" src="/js/app.js"></script>
+</body>
+</html>

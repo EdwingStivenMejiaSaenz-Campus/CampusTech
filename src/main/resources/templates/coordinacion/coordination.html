@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head}"><title>CampusTech</title></head>
+<body class="app-body">
+<div class="app-layout">
+    <aside th:replace="~{fragments/layout :: sidebar}"></aside>
+    <div class="app-main">
+        <header th:replace="~{fragments/layout :: topbar}"></header>
+        <main class="content">
+            <th:block th:replace="~{fragments/layout :: alerts}"></th:block>
+            <section data-view="coordination"><div class="page-head"><div><div class="section-kicker">VISIÓN INSTITUCIONAL</div><h1>Indicadores académicos</h1><p>Un resumen actualizado del uso de recursos.</p></div><a class="btn btn-primary" th:href="@{/coordinacion/reportes}">Ver reportes →</a></div><div class="stats-grid"><div class="stat-card"><span class="stat-icon blue">◈</span><small>Recursos</small><strong th:text="${resourceCount}"></strong></div><div class="stat-card"><span class="stat-icon green">✓</span><small>Disponibles</small><strong th:text="${availableCount}"></strong></div><div class="stat-card"><span class="stat-icon purple">◷</span><small>Pendientes</small><strong th:text="${pendingCount}"></strong></div><div class="stat-card"><span class="stat-icon orange">⇄</span><small>Préstamos activos</small><strong th:text="${loanCount}"></strong></div></div><div class="surface table-scroll"><h3>Últimas solicitudes</h3><table class="data-table"><thead><tr><th>RECURSO</th><th>SOLICITANTE</th><th>FECHA</th><th>ESTADO</th></tr></thead><tbody><tr th:each="b:${recentBookings}"><td th:text="${b.resource.name}"></td><td th:text="${b.requester.fullName}"></td><td th:text="${#temporals.format(b.startAt,'dd/MM/yyyy HH:mm')}"></td><td><span class="state-pill" th:text="${b.status}"></span></td></tr></tbody></table></div></section>
+        </main>
+        <footer th:replace="~{fragments/layout :: footer}"></footer>
+    </div>
+</div>
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+<script th:src="@{/js/app.js}" src="/js/app.js"></script>
+</body>
+</html>

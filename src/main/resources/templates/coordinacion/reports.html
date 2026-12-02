@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head}"><title>CampusTech</title></head>
+<body class="app-body">
+<div class="app-layout">
+    <aside th:replace="~{fragments/layout :: sidebar}"></aside>
+    <div class="app-main">
+        <header th:replace="~{fragments/layout :: topbar}"></header>
+        <main class="content">
+            <th:block th:replace="~{fragments/layout :: alerts}"></th:block>
+            <section data-view="reports"><div class="page-head"><div><div class="section-kicker">ANÁLISIS DE ACTIVIDAD</div><h1>Informes de reservas</h1><p>Filtra solicitudes y descarga los resultados en Excel.</p></div></div><div class="surface filter-surface"><form th:action="@{/coordinacion/reportes}" method="get" class="filter-row"><label>Desde<input name="from" type="date" th:value="${from}"></label><label>Hasta<input name="to" type="date" th:value="${to}"></label><label>Estado<select name="status"><option value="">Todos</option><option th:each="s:${states}" th:value="${s}" th:text="${s}" th:selected="${selectedStatus==s}"></option></select></label><button class="btn btn-primary" type="submit">Aplicar filtros</button><a class="btn btn-soft" th:href="@{/coordinacion/exportar(from=${from},to=${to},status=${selectedStatus})}">↓ Exportar Excel</a></form></div><div class="surface table-scroll"><table class="data-table"><thead><tr><th>RECURSO</th><th>SOLICITANTE</th><th>INICIO</th><th>ESTADO</th></tr></thead><tbody><tr th:each="b:${bookings}"><td th:text="${b.resource.name}"></td><td th:text="${b.requester.fullName}"></td><td th:text="${#temporals.format(b.startAt,'dd/MM/yyyy HH:mm')}"></td><td><span class="state-pill" th:text="${b.status}"></span></td></tr></tbody></table><div class="empty-note" th:if="${#lists.isEmpty(bookings)}">Sin registros para estos filtros.</div></div></section>
+        </main>
+        <footer th:replace="~{fragments/layout :: footer}"></footer>
+    </div>
+</div>
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+<script th:src="@{/js/app.js}" src="/js/app.js"></script>
+</body>
+</html>

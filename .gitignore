@@ -1,0 +1,13 @@
+/target/
+/.settings/
+/.classpath
+/.project
+/datos/*.mv.db
+/datos/*.trace.db
+*.log
+.DS_Store
+/.idea/
+*.iml
+.env
+.env.*
+!/datos/.gitkeep

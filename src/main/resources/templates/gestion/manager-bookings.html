@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head}"><title>CampusTech</title></head>
+<body class="app-body">
+<div class="app-layout">
+    <aside th:replace="~{fragments/layout :: sidebar}"></aside>
+    <div class="app-main">
+        <header th:replace="~{fragments/layout :: topbar}"></header>
+        <main class="content">
+            <th:block th:replace="~{fragments/layout :: alerts}"></th:block>
+            <section data-view="manager-bookings"><div class="page-head"><div><div class="section-kicker">REVISIÓN DE SOLICITUDES</div><h1>Solicitudes de reserva</h1><p>Aprueba o rechaza horarios de tus recursos asignados.</p></div></div><div class="surface table-scroll"><table class="data-table"><thead><tr><th>RECURSO Y SOLICITANTE</th><th>HORARIO</th><th>ESTADO</th><th>DECISIÓN</th></tr></thead><tbody><tr th:each="b:${bookings}"><td><strong th:text="${b.resource.name}"></strong><small th:text="${b.requester.fullName+' · '+b.motive}"></small></td><td th:text="${#temporals.format(b.startAt,'dd/MM HH:mm')+' — '+#temporals.format(b.endAt,'dd/MM HH:mm')}"></td><td><span class="state-pill" th:classappend="${b.status.name()=='APROBADA'?'success-state':(b.status.name()=='PENDIENTE'?'warning-state':'muted-state')}" th:text="${b.status}"></span></td><td><div class="actions" th:if="${b.status.name()=='PENDIENTE'}"><form th:action="@{/gestion/reservas/{id}/aprobar(id=${b.id})}" method="post"><button type="submit" class="btn btn-mini btn-approve">Aprobar</button></form><form th:action="@{/gestion/reservas/{id}/rechazar(id=${b.id})}" method="post"><button type="submit" class="btn btn-mini btn-reject">Rechazar</button></form></div><span th:if="${b.status.name()!='PENDIENTE'}">—</span></td></tr></tbody></table><div th:if="${#lists.isEmpty(bookings)}" class="empty-note">No hay solicitudes asignadas.</div></div></section>
+        </main>
+        <footer th:replace="~{fragments/layout :: footer}"></footer>
+    </div>
+</div>
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+<script th:src="@{/js/app.js}" src="/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head}"><title>CampusTech</title></head>
+<body class="app-body">
+<div class="app-layout">
+    <aside th:replace="~{fragments/layout :: sidebar}"></aside>
+    <div class="app-main">
+        <header th:replace="~{fragments/layout :: topbar}"></header>
+        <main class="content">
+            <th:block th:replace="~{fragments/layout :: alerts}"></th:block>
+            <section data-view="catalog"><div class="page-head"><div><div class="section-kicker">EXPLORA TU CAMPUS</div><h1>Catálogo de recursos</h1><p>Encuentra equipos y espacios para tu próxima actividad.</p></div><a th:if="${role=='STUDENT'||role=='TEACHER'}" class="btn btn-primary" th:href="@{/reservas/nueva}">+ Solicitar reserva</a></div>
+<div class="surface filter-surface"><form th:action="@{/catalogo}" method="get" class="filter-row"><input name="q" th:value="${q}" placeholder="⌕  Buscar por nombre o código..."><select name="categoryId"><option value="">Todas las categorías</option><option th:each="c:${categories}" th:value="${c.id}" th:text="${c.name}" th:selected="${selectedCategory!=null&&selectedCategory==c.id}"></option></select><button class="btn btn-primary" type="submit">Buscar</button></form></div>
+<div class="catalog-grid"><article class="catalog-card" th:each="r:${resources}"><div class="resource-image" th:classappend="${r.type.name()=='ESPACIO'?'space-resource':'equipment-resource'}"><span th:text="${r.type.name()=='ESPACIO'?'▦':'▤'}">▦</span><small th:text="${r.type}">Tipo</small></div><div class="catalog-info"><div class="catalog-meta"><span th:text="${r.category.name}">Categoría</span><span class="state-pill" th:classappend="${r.status.name()=='DISPONIBLE'?'success-state':'warning-state'}" th:text="${r.status}">Estado</span></div><h3 th:text="${r.name}">Recurso</h3><p th:text="${r.location}">Ubicación</p><a class="btn btn-soft btn-full" th:href="@{/catalogo/{id}(id=${r.id})}">Ver detalles <span>→</span></a></div></article></div><div class="surface empty-note" th:if="${#lists.isEmpty(resources)}">No se encontraron recursos para tu búsqueda.</div></section>
+        </main>
+        <footer th:replace="~{fragments/layout :: footer}"></footer>
+    </div>
+</div>
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+<script th:src="@{/js/app.js}" src="/js/app.js"></script>
+</body>
+</html>

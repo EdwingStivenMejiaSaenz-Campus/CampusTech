@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head}"><title>CampusTech</title></head>
+<body class="app-body">
+<div class="app-layout">
+    <aside th:replace="~{fragments/layout :: sidebar}"></aside>
+    <div class="app-main">
+        <header th:replace="~{fragments/layout :: topbar}"></header>
+        <main class="content">
+            <th:block th:replace="~{fragments/layout :: alerts}"></th:block>
+            <section data-view="resource-detail"><a class="back-link dark" th:href="@{/catalogo}">← Volver al catálogo</a><div class="detail-grid"><div class="detail-art"><span th:text="${resource.type.name()=='ESPACIO'?'▦':'▤'}">▦</span></div><div class="surface detail-copy"><div class="section-kicker" th:text="${resource.category.name}">Categoría</div><h1 th:text="${resource.name}">Recurso</h1><span class="state-pill" th:classappend="${resource.status.name()=='DISPONIBLE'?'success-state':'warning-state'}" th:text="${resource.status}">Estado</span><p th:text="${resource.description}">Descripción</p><div class="detail-facts"><div><small>CÓDIGO</small><strong th:text="${resource.code}">Código</strong></div><div><small>UBICACIÓN</small><strong th:text="${resource.location}">Ubicación</strong></div><div><small>TIPO</small><strong th:text="${resource.type}">Tipo</strong></div><div><small>ENCARGADO</small><strong th:text="${resource.manager!=null?resource.manager.fullName:'Sin asignar'}">Encargado</strong></div></div><a class="btn btn-primary btn-full" th:if="${(role=='STUDENT'||role=='TEACHER')&&resource.status.name()=='DISPONIBLE'}" th:href="@{/reservas/nueva(recursoId=${resource.id})}">Solicitar este recurso →</a></div></div>
+<div class="surface availability-card"><h3>Consultar disponibilidad</h3><p>Las solicitudes pendientes no bloquean el horario; solo las aprobadas.</p><form method="get" th:action="@{/catalogo/{id}(id=${resource.id})}" class="filter-row"><label>Desde<input type="datetime-local" name="start" required></label><label>Hasta<input type="datetime-local" name="end" required></label><button type="submit" class="btn btn-primary">Comprobar</button></form><div class="alert" th:if="${availability}" th:classappend="${free?'success':'error'}" th:text="${availability}">Disponibilidad</div></div></section>
+        </main>
+        <footer th:replace="~{fragments/layout :: footer}"></footer>
+    </div>
+</div>
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+<script th:src="@{/js/app.js}" src="/js/app.js"></script>
+</body>
+</html>

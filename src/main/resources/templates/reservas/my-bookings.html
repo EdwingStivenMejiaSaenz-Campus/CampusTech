@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head}"><title>CampusTech</title></head>
+<body class="app-body">
+<div class="app-layout">
+    <aside th:replace="~{fragments/layout :: sidebar}"></aside>
+    <div class="app-main">
+        <header th:replace="~{fragments/layout :: topbar}"></header>
+        <main class="content">
+            <th:block th:replace="~{fragments/layout :: alerts}"></th:block>
+            <section data-view="my-bookings"><div class="page-head"><div><div class="section-kicker">PLANIFICA TU SEMANA</div><h1>Mis reservas</h1><p>Consulta el estado de tus solicitudes y su código de validación.</p></div><a class="btn btn-primary" th:href="@{/reservas/nueva}">+ Nueva reserva</a></div><div class="surface table-scroll"><table class="data-table"><thead><tr><th>RECURSO</th><th>FECHA Y HORARIO</th><th>ESTADO</th><th>ACCIÓN</th></tr></thead><tbody><tr th:each="b:${bookings}"><td><strong th:text="${b.resource.name}">Recurso</strong><small th:text="${b.motive}">Motivo</small></td><td><span th:text="${#temporals.format(b.startAt,'dd/MM/yyyy HH:mm')}">Inicio</span><small th:text="|Hasta ${#temporals.format(b.endAt,'dd/MM/yyyy HH:mm')}|"></small></td><td><span class="state-pill" th:classappend="${b.status.name()=='APROBADA'?'success-state':(b.status.name()=='PENDIENTE'?'warning-state':'muted-state')}" th:text="${b.status}">Estado</span></td><td><div class="actions"><a th:if="${b.status.name()=='APROBADA'}" class="text-action" th:href="@{/reservas/{id}/qr.png(id=${b.id})}" target="_blank">Ver QR</a><form th:if="${(b.status.name()=='PENDIENTE'||b.status.name()=='APROBADA')}" th:action="@{/reservas/{id}/cancelar(id=${b.id})}" method="post"><button class="link-danger" type="submit" data-confirm="¿Cancelar esta reserva?">Cancelar</button></form></div></td></tr></tbody></table><div th:if="${#lists.isEmpty(bookings)}" class="empty-note">Aún no tienes reservas. <a th:href="@{/reservas/nueva}">Crea la primera.</a></div></div></section>
+        </main>
+        <footer th:replace="~{fragments/layout :: footer}"></footer>
+    </div>
+</div>
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+<script th:src="@{/js/app.js}" src="/js/app.js"></script>
+</body>
+</html>

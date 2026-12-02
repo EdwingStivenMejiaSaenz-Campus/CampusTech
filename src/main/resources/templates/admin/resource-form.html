@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head}"><title>CampusTech</title></head>
+<body class="app-body">
+<div class="app-layout">
+    <aside th:replace="~{fragments/layout :: sidebar}"></aside>
+    <div class="app-main">
+        <header th:replace="~{fragments/layout :: topbar}"></header>
+        <main class="content">
+            <th:block th:replace="~{fragments/layout :: alerts}"></th:block>
+            <section data-view="resource-form"><a class="back-link dark" th:href="@{/admin/recursos}">← Volver a recursos</a><h1 th:text="${title}">Recurso</h1><div class="surface form-surface"><form class="form-stack" th:action="@{/admin/recursos/guardar}" method="post"><input type="hidden" name="id" th:if="${editingResource.id!=null}" th:value="${editingResource.id}"><div class="form-two"><label>Código único<input name="code" required maxlength="40" th:value="${editingResource.code}" placeholder="EQ-999"></label><label>Nombre del recurso<input name="name" required maxlength="140" th:value="${editingResource.name}"></label></div><label>Descripción<textarea name="description" rows="3" th:text="${editingResource.description}" maxlength="1200"></textarea></label><div class="form-two"><label>Tipo<select name="type"><option th:each="t:${types}" th:value="${t}" th:text="${t}" th:selected="${editingResource.type==t}"></option></select></label><label>Estado<select name="status"><option th:each="s:${statuses}" th:value="${s}" th:text="${s}" th:selected="${editingResource.status==s}"></option></select></label></div><div class="form-two"><label>Categoría<select name="categoryId" required><option value="">Selecciona</option><option th:each="c:${categories}" th:value="${c.id}" th:text="${c.name}" th:selected="${editingResource.category!=null&&editingResource.category.id==c.id}"></option></select></label><label>Encargado<select name="managerId"><option value="">Sin asignar</option><option th:each="m:${managers}" th:value="${m.id}" th:text="${m.fullName}" th:selected="${editingResource.manager!=null&&editingResource.manager.id==m.id}"></option></select></label></div><label>Ubicación<input name="location" maxlength="150" th:value="${editingResource.location}" placeholder="Bloque B · Piso 2"></label><button type="submit" class="btn btn-primary btn-lg">Guardar recurso →</button></form></div></section>
+        </main>
+        <footer th:replace="~{fragments/layout :: footer}"></footer>
+    </div>
+</div>
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+<script th:src="@{/js/app.js}" src="/js/app.js"></script>
+</body>
+</html>

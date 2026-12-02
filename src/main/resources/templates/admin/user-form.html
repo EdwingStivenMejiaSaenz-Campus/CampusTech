@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head}"><title>CampusTech</title></head>
+<body class="app-body">
+<div class="app-layout">
+    <aside th:replace="~{fragments/layout :: sidebar}"></aside>
+    <div class="app-main">
+        <header th:replace="~{fragments/layout :: topbar}"></header>
+        <main class="content">
+            <th:block th:replace="~{fragments/layout :: alerts}"></th:block>
+            <section data-view="user-form"><a class="back-link dark" th:href="@{/admin/usuarios}">← Volver a usuarios</a><h1 th:text="${title}">Usuario</h1><div class="surface form-surface narrow"><form class="form-stack" th:action="@{/admin/usuarios/guardar}" method="post"><input type="hidden" name="id" th:if="${editingUser.id!=null}" th:value="${editingUser.id}"><label>Nombre completo<input name="fullName" th:value="${editingUser.fullName}" required maxlength="120"></label><label>Correo institucional<input name="email" type="email" th:value="${editingUser.email}" required maxlength="160"></label><label>Rol<select name="role" required><option th:each="r:${roles}" th:value="${r}" th:text="${r.label}" th:selected="${editingUser.role==r}"></option></select></label><label>Contraseña <small th:text="${editingUser.id==null?'(obligatoria, mínimo 8 caracteres)':'(dejar vacía para conservar)'}"></small><input name="password" type="password" minlength="8" th:required="${editingUser.id==null}" autocomplete="new-password"></label><button type="submit" class="btn btn-primary btn-lg">Guardar usuario →</button></form></div></section>
+        </main>
+        <footer th:replace="~{fragments/layout :: footer}"></footer>
+    </div>
+</div>
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+<script th:src="@{/js/app.js}" src="/js/app.js"></script>
+</body>
+</html>

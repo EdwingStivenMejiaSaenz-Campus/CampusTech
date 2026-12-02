@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head}"><title>CampusTech</title></head>
+<body class="app-body">
+<div class="app-layout">
+    <aside th:replace="~{fragments/layout :: sidebar}"></aside>
+    <div class="app-main">
+        <header th:replace="~{fragments/layout :: topbar}"></header>
+        <main class="content">
+            <th:block th:replace="~{fragments/layout :: alerts}"></th:block>
+            <section data-view="manager-resources"><div class="page-head"><div><div class="section-kicker">TU INVENTARIO</div><h1>Recursos asignados</h1><p>Consulta y actualiza el estado de los recursos a tu cargo.</p></div></div><div class="surface table-scroll"><table class="data-table"><thead><tr><th>RECURSO</th><th>UBICACIÓN</th><th>ESTADO</th><th>ACTUALIZAR ESTADO</th></tr></thead><tbody><tr th:each="r:${resources}"><td><strong th:text="${r.name}"></strong><small th:text="${r.code}"></small></td><td th:text="${r.location}"></td><td><span class="state-pill" th:classappend="${r.status.name()=='DISPONIBLE'?'success-state':'warning-state'}" th:text="${r.status}"></span></td><td><form th:action="@{/gestion/recursos/{id}/estado(id=${r.id})}" method="post" class="inline-form"><select name="status"><option value="DISPONIBLE">Disponible</option><option value="EN_MANTENIMIENTO">Mantenimiento</option></select><button class="btn btn-soft" type="submit">Cambiar</button></form></td></tr></tbody></table></div></section>
+        </main>
+        <footer th:replace="~{fragments/layout :: footer}"></footer>
+    </div>
+</div>
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+<script th:src="@{/js/app.js}" src="/js/app.js"></script>
+</body>
+</html>

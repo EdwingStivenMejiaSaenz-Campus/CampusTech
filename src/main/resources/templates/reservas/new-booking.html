@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head}"><title>CampusTech</title></head>
+<body class="app-body">
+<div class="app-layout">
+    <aside th:replace="~{fragments/layout :: sidebar}"></aside>
+    <div class="app-main">
+        <header th:replace="~{fragments/layout :: topbar}"></header>
+        <main class="content">
+            <th:block th:replace="~{fragments/layout :: alerts}"></th:block>
+            <section data-view="new-booking"><div class="page-head"><div><div class="section-kicker">SOLICITA UN RECURSO</div><h1>Nueva reserva</h1><p>Tu solicitud quedará pendiente de aprobación del encargado.</p></div></div><div class="surface form-surface narrow"><form th:action="@{/reservas/crear}" method="post" class="form-stack"><label>Recurso que necesitas<select name="resourceId" required><option value="">Selecciona un recurso</option><option th:each="r:${resources}" th:value="${r.id}" th:text="${r.name+' · '+r.location}" th:selected="${selectedResource!=null&&selectedResource==r.id}"></option></select></label><div class="form-two"><label>Fecha y hora de inicio<input type="datetime-local" name="startAt" required></label><label>Fecha y hora final<input type="datetime-local" name="endAt" required></label></div><label>Motivo de la solicitud<textarea name="motive" rows="4" minlength="5" maxlength="500" placeholder="Ej.: práctica académica de sistemas" required></textarea></label><div class="tip-line">ⓘ Solo las reservas aprobadas ocupan el horario. Revisa la disponibilidad antes de solicitar.</div><button class="btn btn-primary btn-lg" type="submit">Enviar solicitud →</button></form></div></section>
+        </main>
+        <footer th:replace="~{fragments/layout :: footer}"></footer>
+    </div>
+</div>
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+<script th:src="@{/js/app.js}" src="/js/app.js"></script>
+</body>
+</html>

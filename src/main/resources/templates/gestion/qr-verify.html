@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head}"><title>CampusTech</title></head>
+<body class="app-body">
+<div class="app-layout">
+    <aside th:replace="~{fragments/layout :: sidebar}"></aside>
+    <div class="app-main">
+        <header th:replace="~{fragments/layout :: topbar}"></header>
+        <main class="content">
+            <th:block th:replace="~{fragments/layout :: alerts}"></th:block>
+            <section data-view="qr-verify"><div class="surface qr-result"><div class="qr-status" th:classappend="${qrValid?'good':'bad'}" th:text="${qrValid?'✓':'×'}"></div><h1 th:text="${qrValid?'QR válido':'QR no autorizado'}"></h1><p th:text="${qrValid?'El código corresponde a una reserva aprobada y autorizada para tu recurso.':'El código no existe, no está aprobado o no pertenece a tus recursos.'}"></p><div th:if="${qrValid}" class="detail-facts"><div><small>RECURSO</small><strong th:text="${booking.resource.name}"></strong></div><div><small>SOLICITANTE</small><strong th:text="${booking.requester.fullName}"></strong></div><div><small>HORARIO</small><strong th:text="${#temporals.format(booking.startAt,'dd/MM/yyyy HH:mm')}"></strong></div></div><a class="btn btn-primary" th:href="@{/gestion/reservas}">Ver solicitudes</a></div></section>
+        </main>
+        <footer th:replace="~{fragments/layout :: footer}"></footer>
+    </div>
+</div>
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+<script th:src="@{/js/app.js}" src="/js/app.js"></script>
+</body>
+</html>

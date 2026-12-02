@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head}"><title>CampusTech</title></head>
+<body class="app-body">
+<div class="app-layout">
+    <aside th:replace="~{fragments/layout :: sidebar}"></aside>
+    <div class="app-main">
+        <header th:replace="~{fragments/layout :: topbar}"></header>
+        <main class="content">
+            <th:block th:replace="~{fragments/layout :: alerts}"></th:block>
+            <section data-view="categories"><div class="page-head"><div><div class="section-kicker">ORGANIZACIÓN</div><h1>Categorías de recursos</h1><p>Define las agrupaciones que aparecen en el catálogo.</p></div></div><div class="two-cols categories-cols"><div class="surface"><h3>Categorías registradas</h3><div class="list-resource" th:each="c:${categories}"><div class="list-icon">▦</div><div class="list-copy"><strong th:text="${c.name}">Categoría</strong><small th:text="${c.description}">Descripción</small></div><button class="btn btn-mini btn-soft" type="button" data-edit-category th:attr="data-category-id=${c.id},data-category-name=${c.name},data-category-description=${c.description}">Editar</button></div></div><div class="surface"><h3 id="categoryFormTitle">Nueva categoría</h3><form id="categoryForm" class="form-stack" th:action="@{/admin/categorias/guardar}" method="post"><input type="hidden" name="id" id="category-id"><label>Nombre<input id="category-name" name="name" required maxlength="80" placeholder="Ej.: Audiovisuales"></label><label>Descripción<textarea id="category-description" name="description" rows="3" maxlength="250"></textarea></label><button type="submit" class="btn btn-primary">Guardar categoría →</button></form><p class="subtle">Puedes editar una categoría sin perder los recursos asociados.</p></div></div></section>
+        </main>
+        <footer th:replace="~{fragments/layout :: footer}"></footer>
+    </div>
+</div>
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+<script th:src="@{/js/app.js}" src="/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head}"><title>CampusTech</title></head>
+<body class="app-body">
+<div class="app-layout">
+    <aside th:replace="~{fragments/layout :: sidebar}"></aside>
+    <div class="app-main">
+        <header th:replace="~{fragments/layout :: topbar}"></header>
+        <main class="content">
+            <th:block th:replace="~{fragments/layout :: alerts}"></th:block>
+            <section data-view="dashboard"><div class="page-head"><div><div class="section-kicker">TU ESPACIO ACADÉMICO</div><h1>¡Hola, <span th:text="${firstName}">Estudiante</span>! <span>👋</span></h1><p>Este es el resumen de actividad de tu campus.</p></div><a th:if="${role=='STUDENT'||role=='TEACHER'}" class="btn btn-primary" th:href="@{/reservas/nueva}">+ Nueva reserva</a><a th:if="${role=='ADMIN'}" class="btn btn-primary" th:href="@{/admin/recursos/nuevo}">+ Nuevo recurso</a></div>
+<div class="welcome-banner"><div><span>DESCUBRE CAMPUS TECH</span><h2>Todo lo que necesitas para tus actividades académicas.</h2><p>Explora espacios y equipos, encuentra disponibilidad y aprovecha el tiempo.</p><a th:href="@{/catalogo}" class="btn btn-white">Explorar catálogo →</a></div><div class="banner-art">▦<span>✧</span></div></div>
+<div class="stats-grid"><div class="stat-card"><span class="stat-icon blue">◈</span><small>Recursos registrados</small><strong th:text="${resourceCount}">0</strong><span>En el catálogo</span></div><div class="stat-card"><span class="stat-icon green">✓</span><small>Recursos disponibles</small><strong th:text="${availableCount}">0</strong><span>Listos para solicitar</span></div><div class="stat-card"><span class="stat-icon purple">◷</span><small>Solicitudes pendientes</small><strong th:text="${pendingCount}">0</strong><span>En revisión</span></div><div class="stat-card"><span class="stat-icon orange">⇄</span><small>Préstamos activos</small><strong th:text="${loanCount}">0</strong><span>Equipos en uso</span></div></div>
+<div class="two-cols"><div class="surface"><div class="surface-head"><h3>Recursos destacados</h3><a th:href="@{/catalogo}">Ver todos →</a></div><div th:each="r:${recentResources}" class="list-resource"><div class="list-icon" th:text="${r.type.name()=='ESPACIO'?'▦':'▤'}">▦</div><div class="list-copy"><strong th:text="${r.name}">Recurso</strong><small th:text="${r.location}">Ubicación</small></div><span class="state-pill" th:classappend="${r.status.name()=='DISPONIBLE'?'success-state':'muted-state'}" th:text="${r.status}">Disponible</span></div></div>
+<div class="surface"><div class="surface-head"><h3>Actividad de reservas</h3><a th:if="${role == 'STUDENT' or role == 'TEACHER'}" th:href="@{/reservas}">Ver más →</a><a th:if="${role == 'COORDINATOR'}" th:href="@{/coordinacion/reportes}">Ver más →</a><a th:if="${role == 'ADMIN' or role == 'LAB_MANAGER'}" th:href="@{/gestion/reservas}">Ver más →</a></div><div class="empty-note" th:if="${#lists.isEmpty(recentBookings)}">Todavía no hay reservas registradas.</div><div th:each="b:${recentBookings}" class="list-resource"><div class="list-icon lavender">▣</div><div class="list-copy"><strong th:text="${b.resource.name}">Nombre</strong><small th:text="${#temporals.format(b.startAt,'dd MMM yyyy · HH:mm')}">Fecha</small></div><span class="state-pill" th:classappend="${b.status.name()=='APROBADA'?'success-state':(b.status.name()=='PENDIENTE'?'warning-state':'muted-state')}" th:text="${b.status}">Estado</span></div></div></div></section>
+        </main>
+        <footer th:replace="~{fragments/layout :: footer}"></footer>
+    </div>
+</div>
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+<script th:src="@{/js/app.js}" src="/js/app.js"></script>
+</body>
+</html>
